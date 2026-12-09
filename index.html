@@ -4,9 +4,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="Kushan Devarajegowda - Software Engineer with 8+ years of experience specializing in distributed systems, cloud architecture, and scalable software solutions.">
+    <meta name="description" content="Kushan Devarajegowda - Staff Engineer at Broadcom with 8+ years of experience in distributed systems, cloud architecture and internal platforms.">
     <meta name="author" content="Kushan Devarajegowda">
-    <title>Kushan Devarajegowda - Software Engineer</title>
+    <title>Kushan Devarajegowda - Staff Engineer</title>
     <link rel="shortcut icon" type="image/png" href="img/profile_icon.png">
 
     <!-- Fonts -->
@@ -32,6 +32,10 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+        }
+
+        html {
+            font-size: 87.5%; /* 14px base: everything sized in rem scales down together */
         }
 
         body {
@@ -120,7 +124,7 @@
             position: fixed;
             top: 0;
             left: 0;
-            width: 280px;
+            width: 240px;
             height: 100vh;
             background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(20px);
@@ -133,6 +137,12 @@
             .sidebar.hidden {
                 transform: translateX(-100%);
             }
+
+        .profile-link {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+        }
 
         .profile-section {
             text-align: center;
@@ -222,7 +232,7 @@
             .nav-link:hover,
             .nav-link.active {
                 color: white;
-                transform: translateX(10px);
+                padding-left: calc(2rem + 10px); /* nudge the label, keep the highlight inside the sidebar */
             }
 
             .nav-link i {
@@ -233,7 +243,7 @@
 
         /* Main Content */
         .main-content {
-            margin-left: 280px;
+            margin-left: 240px;
             min-height: 100vh;
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
@@ -243,8 +253,7 @@
             }
 
         .section {
-            min-height: 100vh;
-            padding: 4rem 3rem;
+            padding: 2rem 2.5rem;           /* sections size to their content instead of filling the screen */
             position: relative;
             display: flex;
             align-items: center;
@@ -261,29 +270,41 @@
             background: transparent;
             text-align: center;
             position: relative;
+            min-height: 100vh;              /* the first screen is the hero, content centered in it */
         }
 
         .hero-content {
             position: relative;
             z-index: 2;
+            display: flex;                  /* stack the groups and space them evenly */
+            flex-direction: column;
+            align-items: center;
         }
 
         .hero-title {
-            font-size: clamp(3rem, 8vw, 6rem);
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
             font-weight: 900;
             background: linear-gradient(135deg, #fff 0%, rgba(255,255,255,0.8) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            margin-bottom: 1rem;
+            margin-bottom: 0.75rem;
             line-height: 1.1;
             animation: fadeInUp 1s ease-out;
+        }
+
+        /* "Dev" in the landing name, in the warm accent gradient */
+        .hero-dev {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
         .hero-subtitle {
             font-size: clamp(1.2rem, 3vw, 2rem);
             color: rgba(255, 255, 255, 0.9);
-            margin-bottom: 2rem;
+            margin-bottom: 1.25rem;
             font-weight: 300;
             animation: fadeInUp 1s ease-out 0.2s both;
         }
@@ -292,35 +313,57 @@
             font-size: 1.1rem;
             color: rgba(255, 255, 255, 0.8);
             max-width: 600px;
-            margin: 0 auto 3rem;
-            line-height: 1.8;
+            margin: 0 auto 1.5rem;
+            line-height: 1.7;
+            text-wrap: balance;              /* no single word left on the last line */
             animation: fadeInUp 1s ease-out 0.4s both;
         }
 
         /* Impact Metrics Dashboard */
         .impact-metrics {
-            margin: 4rem auto;
+            width: 100%;
+            margin: clamp(2rem, 5.5vh, 3.25rem) auto;   /* same space above and below the stats, roomier on taller screens */
             animation: fadeInUp 1s ease-out 0.6s both;
         }
 
         .metrics-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 3rem;
+            grid-template-columns: repeat(4, 1fr);    /* 12 stats: 4 x 3 on desktop, 3 x 4 on tablets, 2 x 6 on phones */
+            gap: 0.85rem;
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 1100px) {
+            .metrics-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* Short laptop screens: tighten the hero so the buttons stay on the first screen */
+        @media (max-height: 760px) and (min-width: 769px) {
+            .hero-title { margin-bottom: 0.4rem; }
+            .hero-subtitle { margin-bottom: 0.75rem; }
+            .hero-description { margin-bottom: 1rem; }
+            .impact-metrics { margin: 1.25rem auto; }
         }
 
         .metric-card {
             background: rgba(255, 255, 255, 0.15);
             backdrop-filter: blur(20px);
             border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 20px;
-            padding: 2rem 1.5rem;
-            text-align: center;
+            border-radius: 14px;
+            padding: 0.85rem 1rem;
+            text-align: left;
             transition: all 0.3s ease;
             position: relative;
             overflow: hidden;
             cursor: pointer;
+            /* compact: icon on the left, number / label / sublabel stacked on the right */
+            display: grid;
+            grid-template-columns: 42px 1fr;
+            grid-template-areas: "icon number" "icon label" "icon sub";
+            column-gap: 0.85rem;
+            align-items: center;
         }
 
             .metric-card::before {
@@ -340,21 +383,22 @@
             }
 
             .metric-card:hover {
-                transform: translateY(-10px) scale(1.02);
+                transform: translateY(-4px);
                 box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
                 background: rgba(255, 255, 255, 0.2);
                 border-color: rgba(255, 255, 255, 0.4);
             }
 
         .metric-icon {
-            width: 60px;
-            height: 60px;
-            margin: 0 auto 1rem;
+            grid-area: icon;
+            width: 42px;
+            height: 42px;
+            margin: 0;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.5rem;
+            font-size: 1.05rem;
             color: white;
             transition: all 0.3s ease;
         }
@@ -364,24 +408,30 @@
         }
 
         .metric-number {
-            font-size: 2.5rem;
+            grid-area: number;
+            font-size: 1.45rem;
+            line-height: 1.15;
             font-weight: 800;
             color: white;
-            margin-bottom: 0.5rem;
+            margin: 0;
             font-family: 'JetBrains Mono', monospace;
             letter-spacing: 1px;
         }
 
         .metric-label {
+            grid-area: label;
             color: rgba(255, 255, 255, 0.9);
-            font-weight: 500;
-            font-size: 1rem;
+            font-weight: 600;
+            font-size: 0.85rem;
+            line-height: 1.3;
         }
 
         .metric-sublabel {
-            color: rgba(255, 255, 255, 0.7);
-            font-size: 0.8rem;
-            margin-top: 0.3rem;
+            grid-area: sub;
+            color: rgba(255, 255, 255, 0.65);
+            font-size: 0.72rem;
+            margin: 0;
+            line-height: 1.3;
         }
 
         /* Gradient backgrounds for different metric types */
@@ -444,7 +494,8 @@
             background: rgba(255, 255, 255, 0.1);
             padding: 0.5rem 1rem;
             border-radius: 25px;
-            margin-bottom: 2rem;
+            margin-bottom: 0;
+            justify-content: center;
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.2);
         }
@@ -473,6 +524,7 @@
             color: rgba(255, 255, 255, 0.9);
             font-size: 0.9rem;
             font-weight: 500;
+            transition: opacity 0.4s ease;   /* fade between messages instead of blinking */
         }
 
         .cta-buttons {
@@ -676,7 +728,7 @@
         /* Skills Section */
         .skills-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 2rem;
             margin-top: 2rem;
         }
@@ -780,6 +832,11 @@
             color: #155724;
         }
 
+        .status-review {
+            background: #ece9ff;
+            color: #4b40d8;
+        }
+
         .status-award {
             background: #fff3cd;
             color: #856404;
@@ -813,7 +870,7 @@
         /* Awards Section */
         .awards-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 2rem;
             margin-top: 2rem;
         }
@@ -926,18 +983,108 @@
         /* Mobile Menu Toggle */
         .mobile-toggle {
             position: fixed;
-            top: 2rem;
-            left: 2rem;
+            top: 0.9rem;
+            left: 0.9rem;
             z-index: 1001;
-            background: rgba(255, 255, 255, 0.9);
+            width: 46px;
+            height: 46px;
+            padding: 2px;                                    /* white ring around the photo */
+            background: #fff;
+            color: #4b40d8;
             border: none;
-            border-radius: 10px;
-            padding: 0.8rem;
+            border-radius: 50%;
+            box-shadow: 0 4px 14px rgba(30, 20, 90, 0.25);   /* reads as a floating button, not part of the content */
             cursor: pointer;
-            backdrop-filter: blur(10px);
             display: none;
-            transition: all 0.3s ease;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.25s ease, opacity 0.25s ease;
         }
+
+            .mobile-toggle img {
+                width: 100%;
+                height: 100%;
+                border-radius: 50%;
+                object-fit: cover;
+                display: block;
+            }
+
+            .mobile-toggle i {                               /* small menu badge on the photo */
+                position: absolute;
+                right: -3px;
+                bottom: -3px;
+                width: 19px;
+                height: 19px;
+                border-radius: 50%;
+                background: #4b40d8;
+                color: #fff;
+                font-size: 0.55rem;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border: 2px solid #fff;
+            }
+
+            body.menu-open .mobile-toggle {                  /* out of the way while the menu is open */
+                opacity: 0;
+                transform: scale(0.8);
+                pointer-events: none;
+            }
+
+        /* Phones only: a floating button back to the top once you've scrolled down */
+        .back-to-top {
+            position: fixed;
+            left: 50%;
+            bottom: 1.25rem;
+            z-index: 998;
+            width: 46px;
+            height: 46px;
+            border: none;
+            border-radius: 50%;
+            background: var(--primary-gradient);           /* the site's purple; stands out on white cards and the purple page */
+            color: #fff;
+            font-size: 1rem;
+            box-shadow: 0 6px 18px rgba(75, 64, 216, 0.4);
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: translate(-50%, 16px);               /* centred horizontally */
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+            .back-to-top.show {
+                opacity: 1;
+                transform: translate(-50%, 0);
+                pointer-events: auto;
+            }
+
+            body.menu-open .back-to-top {
+                opacity: 0;
+                pointer-events: none;
+            }
+
+        .sidebar-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(20, 12, 60, 0.4);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            z-index: 999;
+        }
+
+            body.menu-open .sidebar-backdrop {               /* tap outside the menu to close it */
+                opacity: 1;
+                pointer-events: auto;
+            }
+
+            .mobile-toggle.tucked {                          /* hidden while scrolling down, back on scroll up */
+                transform: translateY(-70px);
+                opacity: 0;
+            }
 
             .mobile-toggle:hover {
                 transform: scale(1.1);
@@ -1007,7 +1154,16 @@
             }
 
             .mobile-toggle {
-                display: block;
+                display: flex;
+            }
+
+            .back-to-top {
+                display: flex;
+            }
+
+            .section-title {
+                font-size: 2rem;
+                margin-bottom: 1.75rem;
             }
 
             .section {
@@ -1032,17 +1188,34 @@
             }
 
             .metrics-grid {
-                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-                gap: 1rem;
+                grid-template-columns: repeat(2, 1fr);   /* two per row on phones instead of eight stacked */
+                gap: 0.75rem;
             }
 
-            .metric-card {
-                padding: 1.5rem 1rem;
+            .hero-section {
+                padding-top: 4.5rem;                     /* clear the menu button */
             }
 
             .metric-number {
-                font-size: 2rem;
+                font-size: 1.2rem;
             }
+
+            .metric-label {
+                font-size: 0.78rem;
+            }
+
+            .metric-card {
+                grid-template-columns: 34px 1fr;
+                column-gap: 0.6rem;
+                padding: 0.7rem 0.75rem;
+            }
+
+            .metric-icon {
+                width: 34px;
+                height: 34px;
+                font-size: 0.9rem;
+            }
+
 
             .projects-grid,
             .skills-grid,
@@ -1127,8 +1300,11 @@
     <div class="particles" id="particles"></div>
 
     <!-- Mobile Toggle -->
-    <button class="mobile-toggle" id="mobileToggle">
-        <i class="fas fa-bars"></i>
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+    <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up" aria-hidden="true"></i></button>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Open menu">
+        <img src="img/profile.jpg" alt="">
+        <i class="fas fa-bars" aria-hidden="true"></i>
     </button>
 
     <!-- Tooltip -->
@@ -1136,13 +1312,13 @@
 
     <!-- Sidebar Navigation -->
     <nav class="sidebar" id="sidebar">
-        <div class="profile-section">
+        <a href="#hero" class="profile-section profile-link" title="Back to top">
             <div class="profile-img">
                 <img src="img/profile.jpg" alt="Kushan Devarajegowda">
             </div>
             <div class="profile-name">Kushan Devarajegowda</div>
-            <div class="profile-title">R&D Software Engineer</div>
-        </div>
+            <div class="profile-title">Staff Engineer</div>
+        </a>
 
         <div class="nav-menu">
             <div class="nav-item">
@@ -1202,12 +1378,10 @@
         <section class="section hero-section" id="hero">
             <div class="container">
                 <div class="hero-content">
-                    <h1 class="hero-title">Kushan Devarajegowda</h1>
-                    <p class="hero-subtitle">R&D Software Engineer at Broadcom</p>
+                    <h1 class="hero-title">Kushan <span class="hero-dev">Dev</span>arajegowda</h1>
+                    <p class="hero-subtitle">Staff Engineer at Broadcom</p>
                     <p class="hero-description">
-                        Code wizard by day, system architect by night! Turning complex problems into elegant solutions
-                        since 2017. Currently building the future of wireless tech at Broadcom, one microservice at a time.
-                        I make distributed systems play nice and APIs that actually work on the first try (plot twist: they don't, but I fix them fast!).
+                        Less waiting, more shipping. I build the platforms and tools engineering teams run on.
                     </p>
 
                     <!-- Live Status Indicator -->
@@ -1354,18 +1528,9 @@
                     <h2 class="section-title">About Me</h2>
                     <div style="font-size: 1.1rem; line-height: 1.8; text-align: center; max-width: 800px; margin: 0 auto;">
                         <p style="margin-bottom: 2rem;">
-                            Hey there! 👋 I'm a productivity-obsessed developer who builds internal tools and infrastructure solutions that make complex workflows feel like magic!
-                            Currently at Broadcom, where I architect and develop the behind-the-scenes systems that keep engineering teams productive and happy (yes, both are possible!).
-                        </p>
-                        <p style="margin-bottom: 2rem;">
-                            With a Master's in Computer Science and hands-on experience across the full development spectrum, I specialize in creating solutions that bridge the gap between business needs and technical reality.
-                            Whether it's building REST APIs that handle enterprise-scale traffic, designing cloud infrastructure that scales effortlessly, or creating internal platforms that turn tedious manual processes into one-click operations -
-                            I make it happen! I'm fluent in everything from low-level C++ to modern web frameworks.
-                        </p>
-                        <p style="margin-bottom: 2rem;">
-                            From Amazon's sophisticated automation pipelines to VMware's enterprise infrastructure, I've built systems that power developer productivity at massive scale.
-                            I'm that engineer who gets genuinely excited about optimizing deployment processes, loves building APIs so intuitive they barely need documentation,
-                            and believes that great internal tools are the secret weapon of high-performing engineering teams! 🛠️✨
+                            I'm a Staff Engineer at Broadcom who builds the internal platforms and tools that make engineering teams faster.
+                            Before that I built automation at Amazon, enterprise infrastructure at VMware and IoT data systems at Philips.
+                            Master's in Computer Science; happy anywhere from low-level C++ to modern web frameworks.
                         </p>
 
                         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3rem;">
@@ -1374,7 +1539,7 @@
                                     <i class="fas fa-rocket" style="color: white; font-size: 1.5rem;"></i>
                                 </div>
                                 <h3 style="margin-bottom: 0.5rem;">Currently at Broadcom</h3>
-                                <p style="color: var(--text-secondary); margin: 0;">Building wireless tech that doesn't randomly disconnect (revolutionary concept!)</p>
+                                <p style="color: var(--text-secondary); margin: 0;">Building the tools and infrastructure that keep R&amp;D engineers fast and test benches running</p>
                             </div>
 
                             <div style="background: rgba(245, 87, 108, 0.1); padding: 1.5rem; border-radius: 15px; text-align: center;">
@@ -1391,6 +1556,14 @@
                                 </div>
                                 <h3 style="margin-bottom: 0.5rem;">Coffee & Code</h3>
                                 <p style="color: var(--text-secondary); margin: 0;">Always up for tech talks, code reviews, or debates about tabs vs spaces (team spaces, fight me!)</p>
+                            </div>
+
+                            <div style="background: rgba(67, 233, 123, 0.1); padding: 1.5rem; border-radius: 15px; text-align: center;">
+                                <div style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
+                                    <i class="fas fa-puzzle-piece" style="color: white; font-size: 1.5rem;"></i>
+                                </div>
+                                <h3 style="margin-bottom: 0.5rem;">Side Projects</h3>
+                                <p style="color: var(--text-secondary); margin: 0;">Shipping tools I wish existed, like a Chrome extension that catches Costco price drops</p>
                             </div>
                         </div>
                     </div>
@@ -1410,19 +1583,18 @@
                             <div class="company-header">
                                 <img src="img/logo/broadcom.png" alt="Broadcom" class="company-logo">
                                 <div class="job-info">
-                                    <h3>R&D Engineer</h3>
-                                    <div class="job-company">Broadcom, San Jose, CA</div>
+                                    <h3>Staff Engineer</h3>
+                                    <div class="job-company">Broadcom, San Jose, CA · promoted from R&amp;D Engineer</div>
                                     <div class="job-duration">Feb 2024 – Present</div>
                                 </div>
                             </div>
                             <ul class="achievements">
-                                <li>Built scalable data collection framework for wafer characterization, enabling large-scale RF test automation.</li>
-                                <li>Developed interactive visualization platform for real-time test result analytics and statistical insights.</li>
-                                <li>Automated end-to-end data workflows for parsing, analysis, and reporting, reducing manual effort.</li>
-                                <li>Integrated framework into existing systems, ensuring modularity, performance, and multi-site support.</li>
-                                <li>Applied .NET OOP principles to deliver maintainable, backend test software for RF validation.</li>
-                                <li>Built remote monitoring and management platform for test stations, boosting team productivity and visibility.</li>
-                                <li>Designed efficient test algorithms to reduce test time while maintaining measurement accuracy.</li>
+                                <li>Lead the <strong>productivity tools and infrastructure</strong> that R&amp;D test engineers across sites use every day.</li>
+                                <li>Built an <strong>end-to-end test automation suite</strong> on OpenTAP (test plan designer, package manager, installer) with a cloud manager and remote agents for <strong>operating fleets of test stations</strong>, plus an MCP server for <strong>AI-assisted automation</strong>.</li>
+                                <li>Built a declarative provisioning tool that brings Windows and macOS benches to a known state <strong>unattended and safe to re-run</strong>, with a wizard for people and a CLI for automation.</li>
+                                <li>Built a <strong>full-stack platform</strong> (.NET 8, React/TypeScript, MongoDB) for uploading, searching, editing and syncing the IQ waveforms used in RF testing.</li>
+                                <li>Shipped cross-platform tools that process and upload test results automatically, <strong>eliminating manual, error-prone steps</strong>.</li>
+                                <li>Designed a <strong>scalable, multi-site data collection framework</strong> for large-scale test automation, with real-time analytics on results.</li>
                             </ul>
                         </div>
 
@@ -1555,7 +1727,7 @@
                                 </div>
                             </div>
                             <div style="margin: 1rem 0; padding: 1rem; background: rgba(102, 126, 234, 0.1); border-radius: 10px;">
-                                <strong>GPA: 3.75</strong> | <strong>Track:</strong> Distributed Cloud Systems
+                                <strong>Track:</strong> Distributed Cloud Systems
                             </div>
                             <ul class="achievements">
                                 <li><strong>Courseworks:</strong> Distributed Systems, Information Retrieval, Database Systems, Machine Learning, Advanced Data Structures, Modern Networking Concepts, Design and Analysis of Algorithms, Project Development & Wireless Networks Security.</li>
@@ -1573,7 +1745,7 @@
                                 </div>
                             </div>
                             <div style="margin: 1rem 0; padding: 1rem; background: rgba(245, 87, 108, 0.1); border-radius: 10px;">
-                                <strong>GPA: 3.5 Equivalent</strong> | <strong>Track:</strong> Software Engineering
+                                <strong>Track:</strong> Software Engineering
                             </div>
                             <ul class="achievements">
                                 <li><strong>Courseworks:</strong> Operating Systems, Software Engineering, Database Management Systems, Compiler Design, Network Security, Data Structures, Java Programming, .Net Programming, Software Testing, Unix, and Object-Oriented Programming in C++.</li>
@@ -1706,6 +1878,29 @@
 
                         <div class="project-card">
                             <div class="project-header">
+                                <img src="img/logo/insights-for-costco.png" alt="Insights for Costco" class="project-icon">
+                                <div class="project-info">
+                                    <h3>Insights for Costco - Chrome Extension</h3>
+                                    <span class="project-status status-review">Chrome Web Store · In Review</span>
+                                </div>
+                            </div>
+                            <div class="project-body">
+                                <p class="project-description">
+                                    A Chrome extension that pulls your Costco receipts and online orders into one searchable dashboard. It tells you when something you bought got cheaper while you can still claim the difference, and estimates your Executive reward. Everything stays in your browser; there's no server.
+                                </p>
+                                <div class="tech-stack">
+                                    <span class="tech-tag">JavaScript</span>
+                                    <span class="tech-tag">Chrome MV3</span>
+                                    <span class="tech-tag">GraphQL</span>
+                                    <span class="tech-tag">SVG Charts</span>
+                                    <span class="tech-tag">Python</span>
+                                    <span class="tech-tag">Local-first</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="project-card">
+                            <div class="project-header">
                                 <img src="img/logo/puppyworld.jpg" alt="PuppyWorld" class="project-icon">
                                 <div class="project-info">
                                     <h3>PuppyWorld - Complete Pet Service Platform</h3>
@@ -1714,9 +1909,7 @@
                             </div>
                             <div class="project-body">
                                 <p class="project-description">
-                                    Spearheaded a complete cloud-based pet service platform from concept to production. Features include
-                                    breed identification using ML.Net, comprehensive encyclopedia, e-commerce portal, community forums,
-                                    and adoption portal. Demonstrates end-to-end cloud application lifecycle management.
+                                    A pet services site I took from idea to production on Azure. You can upload a photo to identify a dog's breed (ML.NET), read up on breeds, shop for supplies, chat with other owners in the forums, or find a pet to adopt.
                                 </p>
                                 <div class="tech-stack">
                                     <span class="tech-tag">.NET Core</span>
@@ -1739,8 +1932,7 @@
                             </div>
                             <div class="project-body">
                                 <p class="project-description">
-                                    Core developer for the New York Cannabis Exchange - an online B2B auction platform modeled after eBay
-                                    for cannabis products. Winner of first place among 30+ teams in University at Buffalo Capstone project competition.
+                                    An eBay-style auction site where New York cannabis businesses buy and sell wholesale. I was one of the core developers, and our team took first place out of 30+ in the University at Buffalo capstone competition.
                                 </p>
                                 <div class="tech-stack">
                                     <span class="tech-tag">React.js</span>
@@ -1762,8 +1954,7 @@
                             </div>
                             <div class="project-body">
                                 <p class="project-description">
-                                    Developed a high-performance distributed storage system in Golang featuring consistent hashing,
-                                    data replication, and strategic storage/retrieval across distributed nodes. Implemented Raft consensus protocol.
+                                    A distributed file store written in Go. Files are spread across nodes with consistent hashing and replicated so a node can go down without losing data, and Raft keeps the nodes in agreement.
                                 </p>
                                 <div class="tech-stack">
                                     <span class="tech-tag">Go</span>
@@ -1784,8 +1975,7 @@
                             </div>
                             <div class="project-body">
                                 <p class="project-description">
-                                    Developed a sophisticated multi-topic information retrieval chatbot hosted on Google Cloud Platform.
-                                    Uses S-BERT algorithm for query relevance and features real-time query statistics with visualization charts.
+                                    A chatbot that answers questions on several topics by finding the most relevant documents with S-BERT. It runs on Google Cloud and has a live dashboard showing what people are asking.
                                 </p>
                                 <div class="tech-stack">
                                     <span class="tech-tag">Python</span>
@@ -1807,8 +1997,7 @@
                             </div>
                             <div class="project-body">
                                 <p class="project-description">
-                                    Designed and developed an advanced chatbot system containing neural network and ML models for intelligent
-                                    user interaction. Won first place in Philips internal hackathon for innovation and technical excellence.
+                                    A chatbot built on neural network models that understands what people ask and answers in context. Built for an internal Philips hackathon, where it took first place.
                                 </p>
                                 <div class="tech-stack">
                                     <span class="tech-tag">Python</span>
@@ -1908,8 +2097,7 @@
                     <h2 class="section-title">Get In Touch</h2>
                     <div style="text-align: center; margin-bottom: 3rem;">
                         <p style="font-size: 1.2rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto;">
-                            I'm always interested in hearing about new opportunities, innovative projects,
-                            or just having a chat about technology and software engineering.
+                            Building something interesting, hiring, or just want to talk shop? My inbox is always open.
                         </p>
                     </div>
 
@@ -2104,7 +2292,7 @@
                         metricsObserver.unobserve(entry.target);
                     }
                 });
-            }, { threshold: 0.2 });
+            }, { threshold: 0 });
 
             const metricsSection = document.querySelector('.impact-metrics');
             if (metricsSection) {
@@ -2140,12 +2328,9 @@
 
                 // Format number based on suffix
                 let displayValue;
-                if (suffix.includes('K')) {
-                    displayValue = current.toFixed(1);
-                } else if (suffix.includes('M') || suffix.includes('B') || suffix.includes('PB')) {
-                    displayValue = current.toFixed(1);
-                } else if (suffix.includes('%')) {
-                    displayValue = current.toFixed(1);
+                if (suffix) {
+                    // Keep a decimal only when the real value has one (4.2K, 99.9%), not "500.0K"
+                    displayValue = current.toFixed(Number.isInteger(end) ? 0 : 1);
                 } else {
                     displayValue = Math.round(current).toLocaleString();
                 }
@@ -2246,6 +2431,20 @@
             const liveStatusElement = document.getElementById('liveStatus');
             let currentIndex = 0;
 
+            // Size the pill once for the longest message so it doesn't jump as the text changes
+            const sizePill = () => {
+                const pill = liveStatusElement.closest('.live-indicator');
+                const original = liveStatusElement.textContent;
+                let widest = 0;
+                for (const message of [original, ...statusMessages]) {
+                    liveStatusElement.textContent = message;
+                    widest = Math.max(widest, pill.getBoundingClientRect().width);
+                }
+                liveStatusElement.textContent = original;
+                pill.style.minWidth = Math.ceil(widest) + 'px';
+            };
+            if (liveStatusElement) (document.fonts ? document.fonts.ready : Promise.resolve()).then(sizePill);
+
             function rotateStatus() {
                 if (liveStatusElement) {
                     liveStatusElement.style.opacity = '0';
@@ -2253,7 +2452,7 @@
                         liveStatusElement.textContent = statusMessages[currentIndex];
                         liveStatusElement.style.opacity = '1';
                         currentIndex = (currentIndex + 1) % statusMessages.length;
-                    }, 300);
+                    }, 400);                  // matches the fade-out
                 }
             }
 
@@ -2262,6 +2461,13 @@
         }
 
         // Smooth scrolling for navigation links
+        // Profile (photo + name) goes back to the top, like Home
+        document.querySelector('.profile-link')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (window.innerWidth <= 768) document.getElementById('sidebar').classList.remove('active');
+        });
+
         document.querySelectorAll('.nav-link').forEach(link => {
             link.addEventListener('click', function (e) {
                 e.preventDefault();
@@ -2300,6 +2506,37 @@
             const sidebar = document.getElementById('sidebar');
             sidebar.classList.toggle('active');
         });
+
+        // Back-to-top button (shown on phones by CSS): visible after the first screen
+        (() => {
+            const btn = document.getElementById('backToTop');
+            const sync = () => btn.classList.toggle('show', window.scrollY > window.innerHeight * 0.8);
+            window.addEventListener('scroll', sync, { passive: true });
+            btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+            sync();
+        })();
+
+        // Keep the page in step with the menu however it opens or closes (button, link, profile, backdrop, Esc)
+        (() => {
+            const sidebar = document.getElementById('sidebar');
+            const close = () => sidebar.classList.remove('active');
+            const sync = () => document.body.classList.toggle('menu-open', sidebar.classList.contains('active'));
+            new MutationObserver(sync).observe(sidebar, { attributes: true, attributeFilter: ['class'] });
+            document.getElementById('sidebarBackdrop').addEventListener('click', close);
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+            sync();
+        })();
+
+        // On phones, tuck the menu button away while scrolling down so it doesn't sit on the text
+        (() => {
+            const toggle = document.getElementById('mobileToggle');
+            let lastY = window.scrollY;
+            window.addEventListener('scroll', () => {
+                const y = window.scrollY, open = document.getElementById('sidebar').classList.contains('active');
+                toggle.classList.toggle('tucked', !open && y > 120 && y > lastY);
+                lastY = y;
+            }, { passive: true });
+        })();
 
         // Scroll progress bar
         function updateScrollProgress() {
@@ -2343,6 +2580,10 @@
                     currentSectionId = section.id;
                 }
             });
+            // The last section is too short to reach the top; at the bottom of the page it's the current one
+            if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4 && sections.length) {
+                currentSectionId = sections[sections.length - 1].id;
+            }
 
             navLinks.forEach(link => {
                 link.classList.remove('active');
@@ -2372,14 +2613,6 @@
             updateActiveNavigation();
         });
 
-        // Parallax effect for hero section
-        window.addEventListener('scroll', function () {
-            const scrolled = window.pageYOffset;
-            const heroSection = document.querySelector('.hero-section');
-            if (heroSection && scrolled < window.innerHeight) {
-                heroSection.style.transform = `translateY(${scrolled * 0.3}px)`;
-            }
-        });
 
         // Enhanced button hover effects
         document.querySelectorAll('.btn').forEach(btn => {
@@ -2427,8 +2660,13 @@
                             pointer-events: none;
                             max-width: 300px;
                             word-wrap: break-word;
+                            transition: opacity 0.3s ease;
                         `;
             document.body.appendChild(typingElement);
+            // Only on the first screen: further down it would sit on top of the content
+            const syncTypingVisibility = () => { typingElement.style.opacity = window.scrollY > window.innerHeight * 0.5 ? '0' : '0.7'; };
+            window.addEventListener('scroll', syncTypingVisibility, { passive: true });
+            syncTypingVisibility();
 
             function typeSnippet() {
                 const snippet = codeSnippets[currentSnippet];
@@ -2632,7 +2870,7 @@
                         metricsObserver.unobserve(entry.target);
                     }
                 });
-            }, { threshold: 0.2 });
+            }, { threshold: 0 });
 
             const metricsSection = document.querySelector('.impact-metrics');
             if (metricsSection) {
