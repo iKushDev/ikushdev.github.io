@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insights for Costco: every receipt searchable, every price drop caught</title>
+<meta name="description" content="A free Chrome extension for Costco members. Search every receipt, see where your money goes, and catch price drops you can still claim. Your data stays on your computer.">
+<link rel="canonical" href="https://ikushdev.github.io/insights-for-costco/">
+<link rel="icon" href="img/icon.png">
+<meta name="theme-color" content="#635bff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Insights for Costco">
+<meta property="og:description" content="Every Costco receipt, searchable. Every price drop, caught. Free, private, and your data never leaves your computer.">
+<meta property="og:url" content="https://ikushdev.github.io/insights-for-costco/">
+<meta property="og:image" content="https://ikushdev.github.io/insights-for-costco/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Insights for Costco",
+  "applicationCategory": "ShoppingApplication", "operatingSystem": "Chrome",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "url": "https://ikushdev.github.io/insights-for-costco/",
+  "downloadUrl": "https://chromewebstore.google.com/detail/insights-for-costco/ecljimhpmpdkgdmkmkpkmdlldmeefdin",
+  "author": { "@type": "Person", "name": "ikushdev", "url": "https://ikushdev.github.io" } }
+</script>
+<style>
+:root {
+  --accent: #635bff; --accent-2: #4a3fd6; --accent-wash: rgba(99, 91, 255, .09);
+  --ink: #16161d; --ink-2: #5b5b6b; --plane: #fafafe; --surface: #ffffff; --line: rgba(20, 20, 40, .09);
+  --good: #0f8a3b; --gold: #f5a524;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --accent: #8b85ff; --accent-wash: rgba(139, 133, 255, .14); --ink: #f0f0f5; --ink-2: #a3a3b3; --plane: #0c0c12; --surface: #16161e; --line: rgba(255, 255, 255, .09); --good: #4cd07d; }
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { font: 16px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, Roboto, sans-serif; color: var(--ink); background: var(--plane); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+img { display: block; max-width: 100%; height: auto; }
+.wrap { width: min(1160px, 100% - 48px); margin: 0 auto; }
+
+/* header */
+.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--plane) 82%, transparent); backdrop-filter: saturate(1.6) blur(14px); -webkit-backdrop-filter: saturate(1.6) blur(14px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 750; font-size: 17px; letter-spacing: -.01em; text-decoration: none; white-space: nowrap; }
+@media (max-width: 420px) { .brand span { display: none; } }
+.brand img { width: 32px; height: 32px; border-radius: 9px; box-shadow: 0 4px 14px rgba(99, 91, 255, .35); }
+.brand span { font-weight: 450; color: var(--ink-2); }
+.nav { display: flex; gap: 22px; margin-left: auto; font-size: 14.5px; font-weight: 550; }
+.nav a { text-decoration: none; color: var(--ink-2); }
+.nav a:hover { color: var(--ink); }
+.btn { display: inline-flex; align-items: center; gap: 9px; height: 44px; padding: 0 20px; border-radius: 12px; font-weight: 650; font-size: 15px; text-decoration: none; white-space: nowrap;
+  transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease; }
+.btn svg { width: 20px; height: 20px; flex: none; }
+.btn-primary { color: #fff; background: var(--accent); box-shadow: 0 10px 24px rgba(99, 91, 255, .35); }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 14px 30px rgba(99, 91, 255, .45); }
+.btn-ghost { color: var(--ink); background: var(--surface); border: 1px solid var(--line); }
+.btn-ghost:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.top .btn { height: 38px; padding: 0 15px; font-size: 14px; border-radius: 10px; }
+
+/* hero */
+.hero { position: relative; overflow: hidden; padding: 84px 0 40px; }
+.hero::before { content: ""; position: absolute; inset: -20% -10% auto; height: 760px; z-index: -1;
+  background: radial-gradient(45% 55% at 25% 30%, rgba(99, 91, 255, .20), transparent 70%), radial-gradient(35% 45% at 80% 20%, rgba(255, 120, 170, .14), transparent 70%); }
+.hero .wrap { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: center; }
+.pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 650; color: var(--accent); background: var(--accent-wash); }
+.pill b { width: 7px; height: 7px; border-radius: 50%; background: var(--good); box-shadow: 0 0 0 3px color-mix(in srgb, var(--good) 22%, transparent); }
+h1 { margin-top: 20px; font-size: clamp(38px, 5vw, 60px); line-height: 1.04; letter-spacing: -.035em; font-weight: 820; }
+h1 em { font-style: normal; background: linear-gradient(90deg, var(--accent), #e0569c); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lead { margin-top: 20px; font-size: 19px; color: var(--ink-2); max-width: 520px; }
+.ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.trust { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 26px; font-size: 14px; color: var(--ink-2); }
+.trust span { display: inline-flex; align-items: center; gap: 7px; }
+.trust svg { width: 16px; height: 16px; color: var(--good); }
+.shot { border-radius: 14px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 30px 70px rgba(30, 20, 90, .22), 0 2px 6px rgba(0, 0, 0, .05); }
+.shot .bar { height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: color-mix(in srgb, var(--ink) 5%, var(--surface)); border-bottom: 1px solid var(--line); }
+.shot .bar i { width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; } .shot .bar i:nth-child(2) { background: #febc2e; } .shot .bar i:nth-child(3) { background: #28c840; }
+.hero .shot { transform: perspective(1600px) rotateY(-6deg) rotateX(2deg); }
+
+/* sections */
+section { padding: 88px 0; }
+.eyebrow { font-size: 13px; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; color: var(--accent); }
+h2 { margin-top: 10px; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.1; letter-spacing: -.03em; font-weight: 800; }
+.section-lead { margin-top: 14px; font-size: 18px; color: var(--ink-2); max-width: 640px; }
+.center { text-align: center; } .center .section-lead { margin-left: auto; margin-right: auto; }
+.feature { display: grid; grid-template-columns: 1fr 1.25fr; gap: 64px; align-items: center; padding: 44px 0; }
+.feature.flip { grid-template-columns: 1.25fr 1fr; }
+.feature.flip .copy { order: 2; }
+.feature h3 { margin-top: 8px; font-size: 30px; line-height: 1.15; letter-spacing: -.025em; font-weight: 780; }
+.feature p { margin-top: 14px; font-size: 17px; color: var(--ink-2); }
+.ticks { list-style: none; padding: 0; margin-top: 20px; display: grid; gap: 11px; }
+.ticks li { display: flex; gap: 11px; font-weight: 550; }
+.ticks li::before { content: "✓"; flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 900; color: #fff; background: var(--accent); margin-top: 1px; }
+
+/* privacy */
+.privacy { background: linear-gradient(180deg, transparent, var(--accent-wash) 30%, var(--accent-wash) 70%, transparent); }
+.promises { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 44px; }
+.promise { padding: 24px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); text-align: left; }
+.promise i { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; color: var(--good); background: color-mix(in srgb, var(--good) 13%, transparent); }
+.promise i svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.promise b { display: block; margin-top: 14px; font-size: 17px; }
+.promise span { display: block; margin-top: 6px; font-size: 14.5px; color: var(--ink-2); }
+.policy-link { margin-top: 26px; font-size: 15px; color: var(--ink-2); }
+.policy-link a { color: var(--accent); font-weight: 650; }
+
+/* demo + steps */
+.demo .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: center; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 44px; counter-reset: step; }
+.step { position: relative; padding: 26px 24px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); text-align: left; }
+.step::before { counter-increment: step; content: counter(step); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; font-weight: 800; color: #fff; background: var(--accent); }
+.step b { display: block; margin-top: 14px; font-size: 17px; }
+.step span { display: block; margin-top: 6px; font-size: 14.5px; color: var(--ink-2); }
+
+/* faq */
+.faq { max-width: 780px; margin: 40px auto 0; }
+details { border-bottom: 1px solid var(--line); padding: 18px 0; }
+summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; font-size: 17px; font-weight: 650; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-size: 22px; line-height: 1; color: var(--ink-2); transition: transform .2s ease; }
+details[open] summary::after { transform: rotate(45deg); }
+details p { margin-top: 10px; color: var(--ink-2); }
+
+/* final cta + footer */
+.final { padding: 40px 0 96px; }
+.final .card { position: relative; overflow: hidden; padding: 56px 48px; border-radius: 24px; text-align: center; color: #fff;
+  background: radial-gradient(100% 140% at 0% 0%, #8f88ff 0%, #635bff 45%, #3f34c8 100%); box-shadow: 0 30px 70px rgba(70, 55, 200, .35); }
+.final h2 { color: #fff; }
+.final p { margin-top: 12px; font-size: 18px; opacity: .9; }
+.final .btn-primary { margin-top: 28px; color: var(--accent-2); background: #fff; box-shadow: 0 10px 24px rgba(20, 10, 80, .3); }
+footer { border-top: 1px solid var(--line); padding: 28px 0 40px; font-size: 14px; color: var(--ink-2); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; justify-content: space-between; }
+footer nav { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+footer a { text-decoration: none; } footer a:hover { color: var(--ink); }
+.fine { width: 100%; font-size: 12.5px; opacity: .85; }
+
+/* reveal on scroll */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .reveal { opacity: 1; transform: none; transition: none; } .hero .shot { transform: none; } .btn { transition: none; } }
+
+/* responsive */
+@media (max-width: 960px) {
+  .hero .wrap, .feature, .feature.flip, .demo .wrap { grid-template-columns: 1fr; gap: 36px; }
+  .feature.flip .copy { order: 0; }
+  .hero { padding-top: 56px; } .hero .shot { transform: none; }
+  .promises { grid-template-columns: repeat(2, 1fr); } .steps { grid-template-columns: 1fr; }
+  .nav { display: none; }
+  .top .btn { margin-left: auto; }
+}
+@media (max-width: 560px) { .promises { grid-template-columns: 1fr; } .final .card { padding: 40px 24px; } section { padding: 64px 0; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="img/icon.png" alt="">Insights <span>for Costco</span></a>
+    <nav class="nav" aria-label="Sections"><a href="#features">Features</a><a href="#privacy">Privacy</a><a href="#how">How it works</a><a href="#faq">FAQ</a></nav>
+    <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/insights-for-costco/ecljimhpmpdkgdmkmkpkmdlldmeefdin">Add to Chrome</a>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <span class="pill"><b></b>Free on the Chrome Web Store</span>
+        <h1>Every Costco receipt, searchable. <em>Every price drop, caught.</em></h1>
+        <p class="lead">Insights for Costco turns your warehouse receipts, gas fill-ups and costco.com orders into one clear dashboard, and tells you when something you bought got cheaper while you can still claim the difference.</p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/insights-for-costco/ecljimhpmpdkgdmkmkpkmdlldmeefdin">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fff" opacity=".25"/><circle cx="12" cy="12" r="4.2" fill="#fff"/></svg>Add to Chrome, it's free</a>
+          <a class="btn btn-ghost" href="#features">See what it does</a>
+        </div>
+        <div class="trust">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>No account</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Stays on your computer</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Try a demo first</span>
+        </div>
+      </div>
+      <div class="shot reveal"><div class="bar"><i></i><i></i><i></i></div><img src="img/7-overview-dark.webp" width="1280" height="800" alt="The Insights for Costco overview: spending, savings and price adjustments ready to claim"></div>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="center reveal">
+        <div class="eyebrow">Features</div>
+        <h2>Everything Costco knows about your shopping, finally useful</h2>
+        <p class="section-lead">Three years of receipts and orders, brought in with the sign-in you already have on costco.com.</p>
+      </div>
+
+      <div class="feature reveal">
+        <div class="copy">
+          <div class="eyebrow">Price adjustments</div>
+          <h3>Catch every price drop</h3>
+          <p>Costco refunds the difference if something you bought gets cheaper within 30 days. Insights for Costco watches for it, so you don't have to.</p>
+          <ul class="ticks"><li>Spotted on your later receipts and today's coupons</li><li>How much you'd get back, and how many days are left</li><li>The original receipt, ready to show at the counter</li></ul>
+        </div>
+        <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img loading="lazy" src="img/2-price-adjustments.webp" width="1280" height="800" alt="Price adjustments list"></div>
+      </div>
+
+      <div class="feature flip reveal">
+        <div class="copy">
+          <div class="eyebrow">Your spending</div>
+          <h3>See where your money goes</h3>
+          <p>Net spend, returns and coupon savings, compared with the period before, with a month-by-month chart you can drill into.</p>
+          <ul class="ticks"><li>By category, by warehouse, and your most-bought items</li><li>A shopping calendar of every trip</li><li>Dark mode that follows your system</li></ul>
+        </div>
+        <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img loading="lazy" src="img/1-overview.webp" width="1280" height="800" alt="Spending overview"></div>
+      </div>
+
+      <div class="feature reveal">
+        <div class="copy">
+          <div class="eyebrow">Search</div>
+          <h3>Every purchase, one search away</h3>
+          <p>Find anything you've bought by name, item number or warehouse, and see what you paid every time you bought it.</p>
+          <ul class="ticks"><li>Price history for anything you buy again</li><li>Receipts laid out like the real thing</li><li>Export to a spreadsheet</li></ul>
+        </div>
+        <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img loading="lazy" src="img/4-search.webp" width="1280" height="800" alt="Search with price history"></div>
+      </div>
+
+      <div class="feature flip reveal">
+        <div class="copy">
+          <div class="eyebrow">Executive members</div>
+          <h3>Know your 2% reward</h3>
+          <p>See this year's estimated reward, what you'd lose by not renewing in time, and, on Gold Star, whether Executive would pay for itself.</p>
+          <ul class="ticks"><li>Membership details read from your Costco account</li><li>Renewal cutoff, clearly marked</li></ul>
+        </div>
+        <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img loading="lazy" src="img/3-executive-reward.webp" width="1280" height="800" alt="Executive reward estimate"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy" class="privacy">
+    <div class="wrap center">
+      <div class="reveal">
+        <div class="eyebrow">Private by design</div>
+        <h2>Your receipts stay yours</h2>
+        <p class="section-lead">No account, no server, no ads, no tracking. Everything is saved only in your browser.</p>
+      </div>
+      <div class="promises">
+        <div class="promise reveal"><i><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></i><b>Stays on your computer</b><span>Nothing is uploaded, ever.</span></div>
+        <div class="promise reveal"><i><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></i><b>We never see your password</b><span>It uses the Costco sign-in you already have.</span></div>
+        <div class="promise reveal"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></i><b>Never shared or sold</b><span>It only ever talks to Costco.</span></div>
+        <div class="promise reveal"><i><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></i><b>Delete it all anytime</b><span>One click in Settings.</span></div>
+      </div>
+      <p class="policy-link reveal">Read the full <a href="privacy.html">privacy policy</a>.</p>
+    </div>
+  </section>
+
+  <section class="demo">
+    <div class="wrap">
+      <div class="shot reveal"><div class="bar"><i></i><i></i><i></i></div><img loading="lazy" src="img/8-welcome.webp" width="1280" height="800" alt="Welcome screen with the demo link"></div>
+      <div class="reveal">
+        <div class="eyebrow">Try it first</div>
+        <h2>Not sure yet? Explore a demo</h2>
+        <p class="section-lead">Look around the whole app with made-up sample data before signing in to anything. Nothing from the demo is saved, and it ends by itself after five minutes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap center">
+      <div class="reveal">
+        <div class="eyebrow">How it works</div>
+        <h2>Up and running in a minute</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><b>Add it to Chrome</b><span>Free from the Chrome Web Store.</span></div>
+        <div class="step reveal"><b>Sign in at costco.com</b><span>The same sign-in you already use.</span></div>
+        <div class="step reveal"><b>Press Get my receipts</b><span>Up to three years come in, then your dashboard is ready.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="center reveal"><div class="eyebrow">FAQ</div><h2>Questions, answered</h2></div>
+      <div class="faq reveal">
+        <details><summary>Is it free?</summary><p>Yes. No subscription, no ads. If it saves you money, you can chip in to keep it going, but you never have to.</p></details>
+        <details><summary>Is my data safe?</summary><p>Your receipts are saved only in your browser and never uploaded. The extension uses the Costco sign-in you already have, never sees your password, and only talks to Costco. You can delete everything from Settings at any time.</p></details>
+        <details><summary>How do price adjustments work?</summary><p>Costco refunds the difference when an item you bought gets cheaper within 30 days. The extension compares what you paid with later receipts and today's coupons, shows how much you'd get back and how many days are left, and opens the original receipt to show at the membership counter.</p></details>
+        <details><summary>Is this made by Costco?</summary><p>No. Insights for Costco is unofficial and isn't made, endorsed or supported by Costco Wholesale Corporation.</p></details>
+        <details><summary>Which countries does it work in?</summary><p>US costco.com accounts for now.</p></details>
+        <details><summary>Found a bug or have an idea?</summary><p><a href="https://chromewebstore.google.com/detail/ecljimhpmpdkgdmkmkpkmdlldmeefdin/support">Report it on the Chrome Web Store</a>. Every report is read.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <div class="final">
+    <div class="wrap">
+      <div class="card reveal">
+        <h2>Start catching price drops today</h2>
+        <p>Free, private, and ready in about a minute.</p>
+        <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/insights-for-costco/ecljimhpmpdkgdmkmkpkmdlldmeefdin">Add to Chrome, it's free</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Built by <a href="https://ikushdev.github.io"><b>ikushdev</b></a></span>
+    <nav aria-label="Links">
+      <a href="https://chromewebstore.google.com/detail/ecljimhpmpdkgdmkmkpkmdlldmeefdin/support">Report a bug</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="https://chromewebstore.google.com/detail/insights-for-costco/ecljimhpmpdkgdmkmkpkmdlldmeefdin/reviews">Rate us</a>
+      <a href="https://buymeacoffee.com/ikushdev">Chip in</a>
+    </nav>
+    <p class="fine">© 2027 ikushdev. All rights reserved. Insights for Costco is unofficial and isn't made, endorsed or supported by Costco Wholesale Corporation. Costco is a trademark of Costco Wholesale Corporation.</p>
+  </div>
+</footer>
+
+<script>
+// fade sections in as they scroll into view
+const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+</script>
+</body>
+</html>
