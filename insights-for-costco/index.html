@@ -13,6 +13,8 @@
 <meta property="og:description" content="Every Costco receipt, searchable. Every price drop, caught. Free, private, and your data never leaves your computer.">
 <meta property="og:url" content="https://ikushdev.github.io/insights-for-costco/">
 <meta property="og:image" content="https://ikushdev.github.io/insights-for-costco/img/og.jpg">
+<meta property="og:video" content="https://ikushdev.github.io/insights-for-costco/media/promo.mp4">
+<meta property="og:video:type" content="video/mp4"><meta property="og:video:width" content="1280"><meta property="og:video:height" content="720">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 { "@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Insights for Costco",
@@ -104,6 +106,21 @@ h2 { margin-top: 10px; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.1; le
 
 /* demo + steps */
 .demo .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: center; }
+/* the promo video: a poster with one big play button; controls appear once it plays */
+.watch { padding-top: 48px; }
+.player { position: relative; max-width: 980px; margin: 36px auto 0; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #2b2380;
+  border: 1px solid var(--line); box-shadow: 0 30px 70px rgba(30, 20, 90, .25), 0 2px 6px rgba(0, 0, 0, .05); }
+.player video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.player .play { position: absolute; inset: 0; margin: auto; width: 92px; height: 92px; border: 0; border-radius: 50%; cursor: pointer; display: grid; place-items: center;
+  color: var(--accent); background: #fff; box-shadow: 0 18px 44px rgba(20, 10, 80, .4); transition: transform .2s ease; }
+.player .play::before { content: ""; position: absolute; inset: -10px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .7); animation: ring 2.2s ease-out infinite; }
+.player .play:hover { transform: scale(1.06); }
+.player .play svg { width: 34px; height: 34px; margin-left: 6px; fill: currentColor; }
+.player .len { position: absolute; right: 16px; bottom: 14px; padding: 5px 11px; border-radius: 999px; font-size: 13px; font-weight: 650; color: #fff; background: rgba(15, 10, 50, .55); }
+.player.playing .play, .player.playing .len { display: none; }
+@keyframes ring { from { transform: scale(.9); opacity: 1; } to { transform: scale(1.35); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .player .play::before { animation: none; } }
+@media (max-width: 560px) { .player .play { width: 64px; height: 64px; } .player .play svg { width: 24px; height: 24px; margin-left: 4px; } .player .len { font-size: 11px; right: 10px; bottom: 9px; } }
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 44px; counter-reset: step; }
 .step { position: relative; padding: 26px 24px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); text-align: left; }
 .step::before { counter-increment: step; content: counter(step); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; font-weight: 800; color: #fff; background: var(--accent); }
@@ -168,7 +185,7 @@ footer a { text-decoration: none; } footer a:hover { color: var(--ink); }
         <div class="ctas">
           <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/insights-for-costco/ecljimhpmpdkgdmkmkpkmdlldmeefdin">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fff" opacity=".25"/><circle cx="12" cy="12" r="4.2" fill="#fff"/></svg>Add to Chrome, it's free</a>
-          <a class="btn btn-ghost" href="#features">See what it does</a>
+          <a class="btn btn-ghost" href="#video"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".12"/><path d="M10 8.5v7l5.5-3.5z" fill="currentColor"/></svg>Watch the video</a>
         </div>
         <div class="trust">
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>No account</span>
@@ -179,6 +196,22 @@ footer a { text-decoration: none; } footer a:hover { color: var(--ink); }
       <div class="shot reveal"><div class="bar"><i></i><i></i><i></i></div><img src="img/7-overview-dark.webp" width="1280" height="800" alt="The Insights for Costco overview: spending, savings and price adjustments ready to claim"></div>
     </div>
   </div>
+
+  <section id="video" class="watch">
+    <div class="wrap">
+      <div class="center reveal">
+        <div class="eyebrow">Watch</div>
+        <h2>See it in 26 seconds</h2>
+      </div>
+      <div class="player reveal">
+        <video playsinline preload="none" poster="img/video-poster.webp" width="1280" height="720" aria-label="Insights for Costco in 26 seconds">
+          <source src="media/promo.mp4" type="video/mp4">
+        </video>
+        <button class="play" type="button" aria-label="Play the video (with sound)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></button>
+        <span class="len">0:26</span>
+      </div>
+    </div>
+  </section>
 
   <section id="features">
     <div class="wrap">
@@ -200,6 +233,16 @@ footer a { text-decoration: none; } footer a:hover { color: var(--ink); }
 
       <div class="feature flip reveal">
         <div class="copy">
+          <div class="eyebrow">Right on costco.com</div>
+          <h3>Your savings, right where you shop</h3>
+          <p>A small card on costco.com shows your day at a glance: what's ready to claim, deadlines coming up and your estimated reward. It shows once a day, or when there's something new.</p>
+          <ul class="ticks"><li>Get your latest receipts right from the card</li><li>Close it and it stays away until tomorrow</li><li>Click the toolbar icon to open it on any page</li></ul>
+        </div>
+        <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img loading="lazy" src="img/9-on-costco.webp" width="1520" height="1200" alt="The Insights card on costco.com: $27.00 ready to claim, the soonest deadlines and the estimated reward"></div>
+      </div>
+
+      <div class="feature reveal">
+        <div class="copy">
           <div class="eyebrow">Your spending</div>
           <h3>See where your money goes</h3>
           <p>Net spend, returns and coupon savings, compared with the period before, with a month-by-month chart you can drill into.</p>
@@ -208,7 +251,7 @@ footer a { text-decoration: none; } footer a:hover { color: var(--ink); }
         <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img loading="lazy" src="img/1-overview.webp" width="1280" height="800" alt="Spending overview"></div>
       </div>
 
-      <div class="feature reveal">
+      <div class="feature flip reveal">
         <div class="copy">
           <div class="eyebrow">Search</div>
           <h3>Every purchase, one search away</h3>
@@ -218,7 +261,7 @@ footer a { text-decoration: none; } footer a:hover { color: var(--ink); }
         <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img loading="lazy" src="img/4-search.webp" width="1280" height="800" alt="Search with price history"></div>
       </div>
 
-      <div class="feature flip reveal">
+      <div class="feature reveal">
         <div class="copy">
           <div class="eyebrow">Executive members</div>
           <h3>Know your 2% reward</h3>
@@ -278,6 +321,7 @@ footer a { text-decoration: none; } footer a:hover { color: var(--ink); }
       <div class="faq reveal">
         <details><summary>Is it free?</summary><p>Yes. No subscription, no ads. If it saves you money, you can chip in to keep it going, but you never have to.</p></details>
         <details><summary>Is my data safe?</summary><p>Your receipts are saved only in your browser and never uploaded. The extension uses the Costco sign-in you already have, never sees your password, and only talks to Costco. You can delete everything from Settings at any time.</p></details>
+        <details><summary>Does it pop up on costco.com?</summary><p>Only a small card in the corner, once a day or when there's something new, like a price drop to claim. Close it and it stays away until tomorrow, or turn it off in Settings.</p></details>
         <details><summary>How do price adjustments work?</summary><p>Costco refunds the difference when an item you bought gets cheaper within 30 days. The extension compares what you paid with later receipts and today's coupons, shows how much you'd get back and how many days are left, and opens the original receipt to show at the membership counter.</p></details>
         <details><summary>Is this made by Costco?</summary><p>No. Insights for Costco is unofficial and isn't made, endorsed or supported by Costco Wholesale Corporation.</p></details>
         <details><summary>Which countries does it work in?</summary><p>US costco.com accounts for now.</p></details>
@@ -314,6 +358,11 @@ footer a { text-decoration: none; } footer a:hover { color: var(--ink); }
 // fade sections in as they scroll into view
 const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
 document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+// the video: one click plays it with sound, then the normal controls take over
+document.querySelector('.player .play').addEventListener('click', (e) => {
+  const player = e.currentTarget.parentElement, video = player.querySelector('video');
+  player.classList.add('playing'); video.controls = true; video.play();
+});
 </script>
 </body>
 </html>
