@@ -22,6 +22,7 @@
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "url": "https://ikushdev.github.io/insights-for-costco/",
   "downloadUrl": "https://chromewebstore.google.com/detail/insights-for-costco/ecljimhpmpdkgdmkmkpkmdlldmeefdin",
+  "sameAs": ["https://www.instagram.com/insights4costco/"],
   "author": { "@type": "Person", "name": "ikushdev", "url": "https://ikushdev.github.io" } }
 </script>
 <style>
@@ -145,8 +146,17 @@ details p { margin-top: 10px; color: var(--ink-2); }
 .final .btn-primary { margin-top: 28px; color: var(--accent-2); background: #fff; box-shadow: 0 10px 24px rgba(20, 10, 80, .3); }
 footer { border-top: 1px solid var(--line); padding: 28px 0 40px; font-size: 14px; color: var(--ink-2); }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; justify-content: space-between; }
-footer nav { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 8px; }
 footer a { text-decoration: none; } footer a:hover { color: var(--ink); }
+footer nav a { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px 0 12px; border-radius: 999px; font-weight: 600; font-size: 13.5px;
+  color: var(--ink-2); background: var(--surface); border: 1px solid var(--line); transition: color .15s ease, border-color .15s ease, transform .15s ease; }
+footer nav a:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); transform: translateY(-1px); }
+footer nav .heart, footer nav .star { margin: 0; }
+.follow { display: inline-flex; align-items: center; gap: 8px; height: 40px; margin-top: 16px; padding: 0 16px 0 13px; border-radius: 999px; font-size: 14.5px; font-weight: 650;
+  text-decoration: none; color: #fff; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .3); transition: background .15s ease, transform .15s ease; }
+.follow:hover { background: rgba(255, 255, 255, .22); transform: translateY(-1px); }
+.follow .ficon { width: 19px; height: 19px; }
+.final .follow-line { margin-top: 0; }
 .fine { width: 100%; font-size: 12.5px; opacity: .85; }
 
 /* reveal on scroll */
@@ -336,6 +346,7 @@ footer a { text-decoration: none; } footer a:hover { color: var(--ink); }
         <h2>Start catching price drops today</h2>
         <p>Free, private, and ready in about a minute.</p>
         <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/insights-for-costco/ecljimhpmpdkgdmkmkpkmdlldmeefdin">Add to Chrome, it's free</a>
+        <p class="follow-line"><a class="follow" data-icon="instagram" href="https://www.instagram.com/insights4costco/">Follow @insights4costco</a></p>
       </div>
     </div>
   </div>
@@ -345,16 +356,32 @@ footer a { text-decoration: none; } footer a:hover { color: var(--ink); }
   <div class="wrap">
     <span>Built by <a href="https://ikushdev.github.io"><b>ikushdev</b></a></span>
     <nav aria-label="Links">
-      <a href="https://chromewebstore.google.com/detail/ecljimhpmpdkgdmkmkpkmdlldmeefdin/support">Report a bug</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="https://chromewebstore.google.com/detail/insights-for-costco/ecljimhpmpdkgdmkmkpkmdlldmeefdin/reviews">Rate us</a>
-      <a href="https://buymeacoffee.com/ikushdev">Chip in</a>
+      <a data-icon="bug" href="https://chromewebstore.google.com/detail/ecljimhpmpdkgdmkmkpkmdlldmeefdin/support">Report a bug</a>
+      <a data-icon="shield" href="privacy.html">Privacy</a>
+      <a data-icon="instagram" href="https://www.instagram.com/insights4costco/" title="Follow @insights4costco on Instagram">Follow us</a>
+      <a data-icon="star" href="https://chromewebstore.google.com/detail/insights-for-costco/ecljimhpmpdkgdmkmkpkmdlldmeefdin/reviews">Rate us</a>
+      <a data-icon="heart" href="https://buymeacoffee.com/ikushdev">Chip in</a>
     </nav>
     <p class="fine">© 2027 ikushdev. All rights reserved. Insights for Costco is unofficial and isn't made, endorsed or supported by Costco Wholesale Corporation. Costco is a trademark of Costco Wholesale Corporation.</p>
   </div>
 </footer>
 
+<script src="cheer.js"></script>
 <script>
+// the same little thank-you as in the app: icons on the links, then a burst before the page opens
+if (window.criCheer) {
+  const { run, CSS, DEFS, ICONS } = window.criCheer;
+  const st = document.createElement('style'); st.textContent = CSS; document.head.append(st);
+  document.body.insertAdjacentHTML('afterbegin', DEFS);
+  document.querySelectorAll('a[data-icon]').forEach((a) => {
+    a.insertAdjacentHTML('afterbegin', ICONS[a.dataset.icon] || '');
+    a.addEventListener('click', (e) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;   // let new-tab clicks behave normally
+      e.preventDefault();
+      run(a, { open: () => location.assign(a.href) });
+    });
+  });
+}
 // fade sections in as they scroll into view
 const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
 document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
